@@ -1,0 +1,74 @@
+{
+    "name": "openai-codex-auth-runtime-api",
+    "version": "5.0.0",
+    "description": "Local OpenAI-compatible proxy for ChatGPT Codex backend with OAuth auth",
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        },
+        "./main": {
+            "types": "./dist/main.d.ts",
+            "import": "./dist/main.js"
+        }
+    },
+    "type": "module",
+    "license": "MIT",
+    "keywords": [
+        "openai",
+        "codex",
+        "chatgpt",
+        "oauth",
+        "gpt-5",
+        "auth",
+        "openai-compatible",
+        "proxy",
+        "api",
+        "codex api",
+        "ollama-compatible"
+    ],
+    "bin": {
+        "openai-codex-proxy": "./dist/main.js"
+    },
+    "scripts": {
+        "build": "tsc && cp lib/oauth-success.html dist/lib/",
+        "start": "node dist/main.js",
+        "dev": "npm run build && node dist/main.js",
+        "serve": "node dist/main.js serve",
+        "login": "node dist/main.js login",
+        "typecheck": "tsc --noEmit",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:ui": "vitest --ui",
+        "test:coverage": "vitest run --coverage"
+    },
+    "files": [
+        "dist/",
+        "docs/",
+        "README.md",
+        "CHANGELOG.md",
+        "SECURITY.md",
+        "CONTRIBUTING.md",
+        "LICENSE"
+    ],
+    "engines": {
+        "node": ">=20.0.0"
+    },
+    "devDependencies": {
+        "@types/node": "^24.6.2",
+        "@vitest/ui": "^3.2.4",
+        "typescript": "^5.9.3",
+        "vitest": "^3.2.4"
+    },
+    "dependencies": {
+        "@openauthjs/openauth": "^0.4.3",
+        "hono": "^4.10.4",
+        "jsonc-parser": "^3.3.1"
+    },
+    "overrides": {
+        "hono": "^4.10.4",
+        "vite": "^7.1.12"
+    }
+}
